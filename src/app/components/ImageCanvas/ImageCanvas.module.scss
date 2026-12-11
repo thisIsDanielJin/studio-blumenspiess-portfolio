@@ -5,6 +5,7 @@
   position: relative;
   width: 100%;
   min-height: 100%;
+  isolation: isolate;
 }
 
 .imageInner {
@@ -20,26 +21,78 @@
   user-select: none;
 }
 
+.imageContain {
+  object-fit: contain;
+}
+
+// Arch & Krach inspired FLIP zoom detail view over the right gallery panel
 .lightbox {
   position: fixed;
-  top: 0;
+  top: $header-height;
   right: 0;
   width: $split-right;
-  height: 100vh;
+  height: calc(100vh - $header-height);
+  height: calc(100dvh - $header-height);
   z-index: $z-lightbox;
-  background: $color-background;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: $spacing-2xl;
   cursor: pointer;
-  animation: fadeIn 0.2s ease-out;
+  overflow: visible;
+
+  @include mobile {
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+  }
+}
+
+.lightboxBackdrop {
+  position: absolute;
+  inset: 0;
+  background: $color-background;
+  opacity: 0;
+  transition: opacity 0.34s ease-out;
+  pointer-events: none;
+}
+
+.backdropVisible {
+  opacity: 1;
+}
+
+.lightboxFrame {
+  position: relative;
+  z-index: 1;
+  transform-origin: center center;
+}
+
+.lightboxFrameEntering {
+  transition: none;
+}
+
+.lightboxFrameOpen {
+  transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease-out;
+}
+
+.lightboxFrameClosing {
+  transition: transform 0.34s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease-in;
+}
+
+.stepNext {
+  animation: stepFromRight 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stepPrev {
+  animation: stepFromLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .lightboxImage {
   width: 100% !important;
   height: 100% !important;
-  object-fit: contain;
+  object-fit: cover;
+  display: block;
 }
 
 // --- Mobile static stack ---
@@ -52,6 +105,9 @@
 
 .mobileImageWrapper {
   width: 100%;
+  display: block;
+  padding: 0;
+  text-align: left;
 }
 
 .mobileImage {
@@ -61,11 +117,31 @@
   display: block;
 }
 
-@keyframes fadeIn {
+.mobileImageContain {
+  max-height: 280px;
+  width: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+@keyframes stepFromRight {
   from {
     opacity: 0;
+    transform: translate3d(40px, 0, 0);
   }
   to {
     opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes stepFromLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-40px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { projects } from "@/app/data/projects";
 import { ProjectsMenu } from "./ProjectsMenu";
 import styles from "./Header.module.scss";
 
@@ -10,6 +11,9 @@ export const Header = () => {
   const pathname = usePathname();
   const [projectsMenuOpen, setProjectsMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const projectsButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const mobileCloseRef = useRef<HTMLButtonElement>(null);
 
   const isActive = (path: string) => {
     if (path === "/studio-blumenspiess") return pathname === path;
@@ -20,16 +24,56 @@ export const Header = () => {
 
   const isProjectsActive = pathname.startsWith("/projects");
 
-  const closeMobileMenu = () => setMobileMenuOpen(false);
+  const closeProjectsMenu = useCallback((restoreFocus = false) => {
+    setProjectsMenuOpen(false);
+    if (restoreFocus) {
+      projectsButtonRef.current?.focus();
+    }
+  }, []);
+
+  const closeMobileMenu = useCallback((restoreFocus = false) => {
+    setMobileMenuOpen(false);
+    if (restoreFocus) {
+      mobileToggleRef.current?.focus();
+    }
+  }, []);
+
+  // Close menus whenever route changes
+  useEffect(() => {
+    setProjectsMenuOpen(false);
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  // Handle Escape key & body scroll lock for mobile menu
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    mobileCloseRef.current?.focus();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeMobileMenu(true);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileMenuOpen, closeMobileMenu]);
 
   return (
     <>
       {/* Desktop header */}
       <header className={styles.header}>
-        <nav className={styles.nav}>
+        <nav className={styles.nav} aria-label="Main navigation">
           <Link
             href="/studio-blumenspiess"
             className={`${styles.navItem} ${isActive("/studio-blumenspiess") ? styles.active : ""}`}
+            aria-current={isActive("/studio-blumenspiess") ? "page" : undefined}
           >
             STUDIO.BLUMENSPIESS
           </Link>
@@ -37,6 +81,7 @@ export const Header = () => {
           <Link
             href="/about"
             className={`${styles.navItem} ${isActive("/about") ? styles.active : ""}`}
+            aria-current={isActive("/about") ? "page" : undefined}
           >
             ABOUT
           </Link>
@@ -44,13 +89,19 @@ export const Header = () => {
           <Link
             href="/relations"
             className={`${styles.navItem} ${isActive("/relations") ? styles.active : ""}`}
+            aria-label="Relations"
+            aria-current={isActive("/relations") ? "page" : undefined}
           >
             +++
           </Link>
 
           <button
+            ref={projectsButtonRef}
+            type="button"
             className={`${styles.navItem} ${isProjectsActive ? styles.active : ""}`}
-            onClick={() => setProjectsMenuOpen(!projectsMenuOpen)}
+            onClick={() => setProjectsMenuOpen((open) => !open)}
+            aria-expanded={projectsMenuOpen}
+            aria-controls="projects-menu"
           >
             PROJECTS
           </button>
@@ -59,29 +110,42 @@ export const Header = () => {
 
       {/* Mobile toggle button */}
       <button
+        ref={mobileToggleRef}
+        type="button"
         className={styles.mobileToggle}
         onClick={() => setMobileMenuOpen(true)}
         aria-label="Open menu"
+        aria-expanded={mobileMenuOpen}
+        aria-controls="mobile-menu"
       >
         +
       </button>
 
       {/* Mobile fullscreen menu */}
       {mobileMenuOpen && (
-        <div className={styles.mobileOverlay}>
+        <div
+          id="mobile-menu"
+          className={styles.mobileOverlay}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+        >
           <button
+            ref={mobileCloseRef}
+            type="button"
             className={styles.mobileClose}
-            onClick={closeMobileMenu}
+            onClick={() => closeMobileMenu(true)}
             aria-label="Close menu"
           >
             ×
           </button>
 
-          <nav className={styles.mobileNav}>
+          <nav className={styles.mobileNav} aria-label="Mobile navigation">
             <Link
               href="/studio-blumenspiess"
-              className={`${styles.mobileNavItem} ${styles.mobileNavItemFirst}`}
-              onClick={closeMobileMenu}
+              className={styles.mobileNavItem}
+              aria-current={isActive("/studio-blumenspiess") ? "page" : undefined}
+              onClick={() => closeMobileMenu(false)}
             >
               STUDIO.BLUMENSPIESS
             </Link>
@@ -89,7 +153,8 @@ export const Header = () => {
             <Link
               href="/about"
               className={styles.mobileNavItem}
-              onClick={closeMobileMenu}
+              aria-current={isActive("/about") ? "page" : undefined}
+              onClick={() => closeMobileMenu(false)}
             >
               ABOUT
             </Link>
@@ -97,7 +162,9 @@ export const Header = () => {
             <Link
               href="/relations"
               className={styles.mobileNavItem}
-              onClick={closeMobileMenu}
+              aria-label="Relations"
+              aria-current={isActive("/relations") ? "page" : undefined}
+              onClick={() => closeMobileMenu(false)}
             >
               +++
             </Link>
@@ -105,14 +172,15 @@ export const Header = () => {
             <span className={styles.mobileNavItem}>PROJECTS</span>
 
             <div className={styles.mobileProjectsList}>
-              {["01", "02", "03", "04", "05", "06", "07", "08"].map((id) => (
+              {projects.map((project) => (
                 <Link
-                  key={id}
-                  href={`/projects/${id}`}
+                  key={project.id}
+                  href={`/projects/${project.id}`}
                   className={styles.mobileProjectLink}
-                  onClick={closeMobileMenu}
+                  aria-current={pathname === `/projects/${project.id}` ? "page" : undefined}
+                  onClick={() => closeMobileMenu(false)}
                 >
-                  {id}
+                  {project.id}
                 </Link>
               ))}
             </div>
@@ -123,7 +191,8 @@ export const Header = () => {
       {/* Desktop projects dropdown */}
       {projectsMenuOpen && (
         <ProjectsMenu
-          onClose={() => setProjectsMenuOpen(false)}
+          onClose={closeProjectsMenu}
+          triggerRef={projectsButtonRef}
           currentProjectId={pathname.startsWith("/projects/") ? pathname.split("/")[2] : undefined}
         />
       )}

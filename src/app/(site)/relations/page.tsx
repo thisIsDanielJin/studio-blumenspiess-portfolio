@@ -1,9 +1,15 @@
+import type { Metadata } from "next";
 import styles from "./Relations.module.scss";
+
+export const metadata: Metadata = {
+  title: "Relations",
+  description: "Relations and collaborators of Studio Blumenspiess",
+};
 
 export default function RelationsPage() {
   return (
     <div className={styles.container}>
-      <div className={styles.content}>
+      <div className={styles.content} tabIndex={0} role="region" aria-label="Relations">
         <h1 className={styles.heading}>relations &#10033;</h1>
         <p className={styles.body}>
           Verspe poreritate mod essitatus esti am facesectem faccull aborem. Nam

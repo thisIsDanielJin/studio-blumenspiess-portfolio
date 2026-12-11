@@ -2,22 +2,23 @@
 @use '../../../../styles/mixins' as *;
 
 .textContent {
-  padding-right: $spacing-xl;
   font-size: $font-size-lg;
   font-weight: $font-weight-normal;
-  line-height: 1.5;
+  line-height: 1.42;
+  overflow-wrap: break-word;
 
   @include mobile {
-    padding-right: 0;
     font-size: $font-size-base;
+    line-height: 1.45;
   }
 }
 
 .title {
-  font-size: $font-size-2xl;
-  font-weight: $font-weight-normal;
-  line-height: 1.1;
-  display: inline;
+  font-size: clamp(26px, 3vw, 54px);
+  font-weight: $font-weight-semibold;
+  line-height: 1.12;
+  display: block;
+  margin-bottom: 0.15em;
 
   @include mobile {
     font-size: $font-size-xl;

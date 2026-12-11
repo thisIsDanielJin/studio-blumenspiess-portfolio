@@ -4,12 +4,14 @@
 .container {
   display: flex;
   height: calc(100vh - $header-height);
+  height: calc(100dvh - $header-height);
   margin-top: $header-height;
 
   @include mobile {
     flex-direction: column;
     height: auto;
     min-height: 100vh;
+    min-height: 100dvh;
     margin-top: 0;
   }
 }

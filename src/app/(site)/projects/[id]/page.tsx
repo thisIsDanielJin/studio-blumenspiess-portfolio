@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { projects } from "@/app/data/projects";
 import { SplitLayout } from "@/app/components/SplitLayout/SplitLayout";
@@ -7,6 +8,22 @@ import styles from "./ProjectDetail.module.scss";
 
 interface ProjectDetailPageProps {
   params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: ProjectDetailPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const project = projects.find((p) => p.id === id);
+
+  if (!project) {
+    return { title: "Project not found" };
+  }
+
+  return {
+    title: project.title,
+    description: project.description.slice(0, 160),
+  };
 }
 
 export default async function ProjectDetailPage({ params }: ProjectDetailPageProps) {
@@ -21,9 +38,9 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
     <SplitLayout
       left={
         <div className={styles.textContent}>
-          <span className={styles.title}>
+          <h1 className={styles.title}>
             {project.title} &#10033;
-          </span>{" "}
+          </h1>{" "}
           <span className={styles.body}>
             Or repre nobis que volore as modi blandisque etus a{" "}
             <Highlight>archillor</Highlight> audisquam ipsum incte qui am dipsus{" "}

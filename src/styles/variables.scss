@@ -7,13 +7,14 @@ $color-overlay: rgba(0, 0, 0, 0.8);
 // --- Typography (fluid scale — adapts between 1200px and 1800px viewports) ---
 $font-family: 'Bastardo Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
 $font-size-xs: 13px;
-$font-size-sm: clamp(16px, 1.1vw, 20px);
-$font-size-base: clamp(18px, 1.2vw, 22px);
-$font-size-lg: clamp(22px, 1.5vw, 28px);
+$font-size-sm: clamp(16px, 1.15vw, 20px);
+$font-size-base: clamp(19px, 1.35vw, 24px);
+$font-size-lg: clamp(23px, 1.75vw, 31px);
 $font-size-xl: clamp(32px, 2.5vw, 44px);
 $font-size-2xl: clamp(40px, 3.3vw, 60px);
 
 $font-weight-normal: 400;
+$font-weight-semibold: 600;
 $font-weight-bold: 700;
 $font-weight-black: 900;
 
@@ -27,8 +28,8 @@ $spacing-lg: 24px;
 $spacing-xl: 48px;
 $spacing-2xl: 80px;
 
-$split-left: 33.33%;
-$split-right: 66.67%;
+$split-left: 40%;
+$split-right: 60%;
 
 // --- Z-index ---
 $z-header: 100;
