@@ -1,28 +1,36 @@
+import type { Metadata } from "next";
 import { SplitLayout } from "@/app/components/SplitLayout/SplitLayout";
 import { Highlight } from "@/app/components/Highlight/Highlight";
 import { ImageCanvas } from "@/app/components/ImageCanvas/ImageCanvas";
+import { archPhoto, type ProjectImage } from "@/app/data/projects";
 import styles from "./StudioHome.module.scss";
 
-const homeImages = [
-  { src: "https://picsum.photos/700/500?random=100", x: 0, y: 0, width: 620, height: 460 },
-  { src: "https://picsum.photos/550/650?random=101", x: 520, y: 60, width: 520, height: 600 },
-  { src: "https://picsum.photos/650/420?random=102", x: 30, y: 500, width: 580, height: 400 },
-  { src: "https://picsum.photos/500/450?random=103", x: 560, y: 620, width: 480, height: 420 },
-  { src: "https://picsum.photos/480/600?random=104", x: 0, y: 950, width: 500, height: 580 },
-  { src: "https://picsum.photos/650/450?random=105", x: 480, y: 1080, width: 560, height: 420 },
-  { src: "https://picsum.photos/600/500?random=106", x: 80, y: 1500, width: 540, height: 480 },
-  { src: "https://picsum.photos/550/400?random=107", x: 520, y: 1650, width: 520, height: 400 },
-  { src: "https://picsum.photos/500/620?random=108", x: 0, y: 2050, width: 500, height: 580 },
-  { src: "https://picsum.photos/600/420?random=109", x: 500, y: 2150, width: 540, height: 400 },
-  { src: "https://picsum.photos/480/580?random=110", x: 60, y: 2600, width: 500, height: 560 },
-  { src: "https://picsum.photos/620/440?random=111", x: 530, y: 2720, width: 520, height: 420 },
-  { src: "https://picsum.photos/560/480?random=112", x: 0, y: 3150, width: 540, height: 460 },
-  { src: "https://picsum.photos/500/600?random=113", x: 500, y: 3250, width: 520, height: 560 },
-  { src: "https://picsum.photos/640/430?random=114", x: 50, y: 3700, width: 580, height: 420 },
-  { src: "https://picsum.photos/520/500?random=115", x: 540, y: 3800, width: 500, height: 480 },
-  { src: "https://picsum.photos/580/440?random=116", x: 0, y: 4250, width: 560, height: 420 },
-  { src: "https://picsum.photos/500/580?random=117", x: 510, y: 4350, width: 520, height: 540 },
-  { src: "/LOGO_studioblumenspiess.svg", x: 720, y: 4900, width: 120, height: 160 },
+export const metadata: Metadata = {
+  title: {
+    absolute: "studio.blumenspiess",
+  },
+  description: "Portfolio website for Studio Blumenspiess",
+};
+
+const homeImages: ProjectImage[] = [
+  // Landing hero portrait (Bauhaus Masters Houses) + 2D logo overlapping bottom-right
+  { src: archPhoto(26588746), x: 230, y: 0, width: 900, height: 1160 },
+  { src: "/LOGO_studioblumenspiess.svg", x: 785, y: 780, width: 230, height: 462, zIndex: 25, fit: "contain" },
+
+  // Varied architectural editorial proportions below the fold
+  { src: archPhoto(32863065), x: 30, y: 1260, width: 340, height: 340 },
+  { src: archPhoto(11454217), x: 320, y: 1380, width: 880, height: 400 },
+  { src: archPhoto(18891781), x: 50, y: 1740, width: 380, height: 680 },
+  { src: archPhoto(7359002), x: 500, y: 1920, width: 560, height: 360 },
+  { src: archPhoto(17072371), x: 740, y: 2340, width: 280, height: 380 },
+  { src: archPhoto(16349286), x: 40, y: 2560, width: 860, height: 540 },
+  { src: archPhoto(33422515), x: 610, y: 3020, width: 440, height: 680 },
+  { src: archPhoto(18891783), x: 90, y: 3260, width: 420, height: 260 },
+  { src: archPhoto(2081176), x: 260, y: 3760, width: 920, height: 420 },
+  { src: archPhoto(14343553), x: 40, y: 4240, width: 320, height: 320 },
+  { src: archPhoto(13695916), x: 460, y: 4320, width: 520, height: 700 },
+  { src: archPhoto(11312129), x: 60, y: 4720, width: 460, height: 300 },
+  { src: archPhoto(3188582), x: 240, y: 5140, width: 840, height: 480 },
 ];
 
 export default function StudioHomePage() {
@@ -30,7 +38,7 @@ export default function StudioHomePage() {
     <SplitLayout
       left={
         <div className={styles.textContent}>
-          <span className={styles.title}>studio.blumenspiess&#10033;</span>{" "}
+          <h1 className={styles.title}>studio.blumenspiess&#10033;</h1>{" "}
           <span className={styles.body}>
             Or repre nobis que volore as modi blandisque etus a archillor
             audisquam ipsum incte qui am dipsus conessim ipsam hariam fuga. Ro

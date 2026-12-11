@@ -9,7 +9,7 @@ export default function SiteLayout({
   return (
     <>
       <Header />
-      {children}
+      <main>{children}</main>
       <YellowWindow />
     </>
   );

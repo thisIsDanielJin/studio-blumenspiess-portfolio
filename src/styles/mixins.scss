@@ -2,6 +2,7 @@
 
 @mixin full-height {
   height: calc(100vh - $header-height);
+  height: calc(100dvh - $header-height);
 }
 
 @mixin scroll-panel {

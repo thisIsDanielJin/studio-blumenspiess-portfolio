@@ -4,12 +4,14 @@
 .container {
   display: flex;
   height: calc(100vh - $header-height);
+  height: calc(100dvh - $header-height);
   margin-top: $header-height;
 
   @include mobile {
     flex-direction: column;
     height: auto;
     min-height: 100vh;
+    min-height: 100dvh;
     margin-top: 0;
     overflow-y: auto;
   }
@@ -18,8 +20,7 @@
 .left {
   width: $split-left;
   @include scroll-panel;
-  @include page-padding;
-  padding-top: $spacing-lg;
+  padding: $spacing-lg clamp(20px, 3.3vw, $spacing-xl) $spacing-2xl;
 
   @include mobile {
     width: 100%;

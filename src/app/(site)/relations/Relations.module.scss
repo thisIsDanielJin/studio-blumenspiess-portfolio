@@ -5,11 +5,13 @@
   display: flex;
   justify-content: flex-end;
   height: calc(100vh - $header-height);
+  height: calc(100dvh - $header-height);
   margin-top: $header-height;
 
   @include mobile {
     height: auto;
     min-height: 100vh;
+    min-height: 100dvh;
     margin-top: 0;
     justify-content: flex-start;
   }

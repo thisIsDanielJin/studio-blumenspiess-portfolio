@@ -1,11 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { cvEntries, contactInfo } from "@/app/data/about";
 import styles from "./About.module.scss";
 
+export const metadata: Metadata = {
+  title: "About",
+  description: "CV, contact, and studio information for Studio Blumenspiess",
+};
+
 export default function AboutPage() {
   return (
     <div className={styles.container}>
-      <div className={styles.left}>
+      <div className={styles.left} tabIndex={0} role="region" aria-label="CV">
         <h1 className={styles.heading}>cv &#10033;</h1>
         <div className={styles.cvList}>
           {cvEntries.map((entry, i) => (
@@ -20,8 +26,8 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <div className={styles.right}>
-        <h1 className={styles.heading}>about &#10033;</h1>
+      <div className={styles.right} tabIndex={0} role="region" aria-label="About and contact">
+        <h2 className={styles.heading}>about &#10033;</h2>
         <div className={styles.contactBlock}>
           <p>{contactInfo.studioName}</p>
           <p>{contactInfo.address.street}</p>
